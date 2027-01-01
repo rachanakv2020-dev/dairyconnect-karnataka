@@ -19,7 +19,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { useApp } from '../context/AppContext';
+import { useApp } from '../../src/context/AppContext';
 
 type LactStage = 'Early Lactation' | 'Mid Lactation' | 'Late Lactation' | 'Dry / Pregnant' | 'Growing Heifer';
 type FodderAvail = 'Abundant Green' | 'Balanced' | 'Mostly Dry';

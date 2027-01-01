@@ -11,12 +11,12 @@ import {
   RotateCcw,
   Zap,
 } from 'lucide-react';
-import { useApp } from '../context/AppContext';
-import { KARNATAKA_DISTRICTS, SHED_COMPONENTS } from '../data/seedData';
-import { DISTRICT_INFO_KN, SHED_COMP_KN } from '../data/kannadaData';
+import { useApp } from '../../src/context/AppContext';
+import { KARNATAKA_DISTRICTS, SHED_COMPONENTS } from '../../src/data/seedData';
+import { DISTRICT_INFO_KN, SHED_COMP_KN } from '../../src/data/kannadaData';
 import { CameraView, ShedScene3D } from '../components/ShedScene3D';
 import { ShedBlueprint2D } from '../components/ShedBlueprint2D';
-import { tr, trDistrict, trZone } from '../data/translations';
+import { tr, trDistrict, trZone } from '../../src/data/translations';
 
 class WebGLErrorBoundary extends Component<
   { fallback: React.ReactNode; children: React.ReactNode },

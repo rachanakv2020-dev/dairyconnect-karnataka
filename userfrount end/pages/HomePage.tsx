@@ -18,10 +18,10 @@ import {
   WifiOff,
   X,
 } from 'lucide-react';
-import { useApp } from '../context/AppContext';
-import { AsciiRain, AsciiStreamMode } from '../components/AsciiRain';
-import { BEGINNER_GUIDE_STEPS, KARNATAKA_DISTRICTS } from '../data/seedData';
-import { BREED_KN, DISTRICT_INFO_KN, GUIDE_STEP_KN, SCHEME_KN } from '../data/kannadaData';
+import { useApp } from '../../src/context/AppContext';
+import { AsciiRain, AsciiStreamMode } from '../../src/components/AsciiRain';
+import { BEGINNER_GUIDE_STEPS, KARNATAKA_DISTRICTS } from '../../src/data/seedData';
+import { BREED_KN, DISTRICT_INFO_KN, GUIDE_STEP_KN, SCHEME_KN } from '../../src/data/kannadaData';
 import {
   tr,
   trDistrict,
@@ -32,7 +32,7 @@ import {
   trSchemeType,
   trVideoCat,
   trZone,
-} from '../data/translations';
+} from '../../src/data/translations';
 
 export const HomePage: React.FC = () => {
   const {

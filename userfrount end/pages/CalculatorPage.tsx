@@ -22,8 +22,8 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { useApp } from '../context/AppContext';
-import { tr, trDistrict } from '../data/translations';
+import { useApp } from '../../src/context/AppContext';
+import { tr, trDistrict } from '../../src/data/translations';
 
 interface CalcInputs {
   cattleType: string;

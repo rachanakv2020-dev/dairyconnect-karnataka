@@ -8,11 +8,11 @@ import {
   WifiOff,
   X,
 } from 'lucide-react';
-import { useApp } from '../context/AppContext';
-import { KARNATAKA_DISTRICTS, REAL_VS_RECOMMENDED } from '../data/seedData';
-import { REAL_VS_REC_KN } from '../data/kannadaData';
-import { tr, trDistrict, trVideoCat } from '../data/translations';
-import { FarmerSurveyVideo, VideoCategory } from '../types/dairy';
+import { useApp } from '../../src/context/AppContext';
+import { KARNATAKA_DISTRICTS, REAL_VS_RECOMMENDED } from '../../src/data/seedData';
+import { REAL_VS_REC_KN } from '../../src/data/kannadaData';
+import { tr, trDistrict, trVideoCat } from '../../src/data/translations';
+import { FarmerSurveyVideo, VideoCategory } from '../../src/types/dairy';
 
 const CATEGORIES: ('All' | VideoCategory)[] = [
   'All',
@@ -163,12 +163,14 @@ export const VideosPage: React.FC = () => {
             <CheckCircle2 className="h-4 w-4 text-[#2E7D4F]" />
             <span>{submitNotice}</span>
           </div>
-          <button
-            onClick={() => setPage('admin')}
+          <a
+            href="/admin%20frount%20end/index.html"
+            target="_blank"
+            rel="noopener noreferrer"
             className="rounded-lg bg-[#14452F] px-3 py-1 text-[11px] font-semibold text-white cursor-pointer"
           >
-            Open Admin Queue →
-          </button>
+            {isKn ? 'ಆಡಳಿತ ಸರತಿ ತೆರೆಯಿರಿ ↗' : 'Open Admin Queue ↗'}
+          </a>
         </div>
       )}
 
@@ -341,10 +343,10 @@ export const VideosPage: React.FC = () => {
                 </div>
                 <span className="rounded-full bg-[#0D2F20]/85 px-3 py-1 text-[11px]">
                   {lowBandwidth
-                    ? 'Low-Bandwidth Mode: preview image skipped — read transcript & metrics below'
+                    ? (isKn ? 'ಕಡಿಮೆ ಡೇಟಾ ಮೋಡ್: ಚಿತ್ರ ಮರೆಮಾಡಲಾಗಿದೆ — ಕೆಳಗಿನ ವಿವರ ಓದಿ' : 'Low-Bandwidth Mode: preview image skipped — read transcript & metrics below')
                     : activeVideo.isIllustrativeTemplate
-                      ? 'Sample case-study template • Connect verified field video stream before launch'
-                      : 'Video preview ready • Connect stream URL in production'}
+                      ? (isKn ? 'ಮಾದರಿ ದಾಖಲೆ • ಪ್ರಕಟಣೆಗೆ ಮುನ್ನ ದೃಢೀಕೃತ ವೀಡಿಯೊ ಲಿಂಕ್ ಸೇರಿಸಿ' : 'Sample case-study template • Connect verified field video stream before launch')
+                      : (isKn ? 'ವೀಡಿಯೊ ಪೂರ್ವವೀಕ್ಷಣೆ ಸಿದ್ಧವಾಗಿದೆ' : 'Video preview ready • Connect stream URL in production')}
                 </span>
               </div>
               <button
@@ -358,18 +360,19 @@ export const VideosPage: React.FC = () => {
             <div className="space-y-4 p-6 text-xs">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="rounded-full bg-[#E9F2EC] px-3 py-1 font-semibold text-[#14452F]">
-                  {activeVideo.district}, {activeVideo.taluk} • {activeVideo.category}
+                  {trDistrict(language, activeVideo.district)}, {activeVideo.taluk} • {trVideoCat(language, activeVideo.category)}
                 </span>
                 <button
                   onClick={() => setShowCaptions((v) => !v)}
                   className="inline-flex items-center gap-1 rounded-lg border border-[#E2DDD0] px-2.5 py-1 font-semibold text-[#14452F] cursor-pointer"
                 >
-                  <Subtitles className="h-3.5 w-3.5" /> {showCaptions ? 'Hide Transcript' : 'Show Transcript'}
+                  <Subtitles className="h-3.5 w-3.5" />{' '}
+                  {showCaptions ? (isKn ? 'ಪಠ್ಯ ಮರೆಮಾಡಿ' : 'Hide Transcript') : (isKn ? 'ಪಠ್ಯ ತೋರಿಸಿ' : 'Show Transcript')}
                 </button>
               </div>
 
               <h2 className="font-display text-2xl font-semibold text-[#14452F]">
-                {activeVideo.title}
+                {isKn && activeVideo.titleKn ? activeVideo.titleKn : activeVideo.title}
               </h2>
 
               {showCaptions && (
@@ -380,34 +383,34 @@ export const VideosPage: React.FC = () => {
 
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                 <div className="rounded-xl bg-[#FAF7F0] p-3">
-                  <div className="text-[10px] text-[#56655D]">Herd Size</div>
-                  <div className="font-semibold text-[#14452F]">{activeVideo.herdSize} cows</div>
+                  <div className="text-[10px] text-[#56655D]">{isKn ? 'ಹಿಂಡಿನ ಗಾತ್ರ' : 'Herd Size'}</div>
+                  <div className="font-semibold text-[#14452F]">{activeVideo.herdSize} {isKn ? 'ಹಸು' : 'cows'}</div>
                 </div>
                 <div className="rounded-xl bg-[#FAF7F0] p-3">
-                  <div className="text-[10px] text-[#56655D]">Land</div>
-                  <div className="font-semibold text-[#14452F]">{activeVideo.farmSizeAcres} acres</div>
+                  <div className="text-[10px] text-[#56655D]">{isKn ? 'ಜಮೀನು' : 'Land'}</div>
+                  <div className="font-semibold text-[#14452F]">{activeVideo.farmSizeAcres} {isKn ? 'ಎಕರೆ' : 'acres'}</div>
                 </div>
                 <div className="rounded-xl bg-[#FAF7F0] p-3">
-                  <div className="text-[10px] text-[#56655D]">Experience</div>
-                  <div className="font-semibold text-[#14452F]">{activeVideo.experienceYears} years</div>
+                  <div className="text-[10px] text-[#56655D]">{isKn ? 'ಅನುಭವ' : 'Experience'}</div>
+                  <div className="font-semibold text-[#14452F]">{activeVideo.experienceYears} {isKn ? 'ವರ್ಷ' : 'years'}</div>
                 </div>
                 <div className="rounded-xl bg-[#FAF7F0] p-3">
-                  <div className="text-[10px] text-[#56655D]">Avg Daily Milk</div>
-                  <div className="font-semibold text-[#2E7D4F]">{activeVideo.avgMilkOutputLitresPerDay} L/day</div>
+                  <div className="text-[10px] text-[#56655D]">{isKn ? 'ಸರಾಸರಿ ಹಾಲು' : 'Avg Daily Milk'}</div>
+                  <div className="font-semibold text-[#2E7D4F]">{activeVideo.avgMilkOutputLitresPerDay} {isKn ? 'ಲೀ/ದಿನ' : 'L/day'}</div>
                 </div>
               </div>
 
               <p className="text-sm leading-relaxed text-[#1B2620]">{activeVideo.story}</p>
               <div className="space-y-1.5 rounded-2xl bg-[#FAF7F0] p-4 text-[#56655D]">
-                <div><strong className="text-[#1B2620]">Feeding:</strong> {activeVideo.feedingSummary}</div>
-                <div><strong className="text-[#1B2620]">Shed:</strong> {activeVideo.shedType}</div>
-                <div><strong className="text-[#1B2620]">Challenges:</strong> {activeVideo.challenges}</div>
-                <div><strong className="text-[#1B2620]">Approx Investment:</strong> {activeVideo.approxInvestmentLakhs}</div>
-                <div><strong className="text-[#1B2620]">Approx Monthly Ops:</strong> {activeVideo.approxOperatingCostMonthly}</div>
+                <div><strong className="text-[#1B2620]">{isKn ? 'ಆಹಾರ:' : 'Feeding:'}</strong> {activeVideo.feedingSummary}</div>
+                <div><strong className="text-[#1B2620]">{isKn ? 'ಕೊಟ್ಟಿಗೆ:' : 'Shed:'}</strong> {activeVideo.shedType}</div>
+                <div><strong className="text-[#1B2620]">{isKn ? 'ಸವಾಲುಗಳು:' : 'Challenges:'}</strong> {activeVideo.challenges}</div>
+                <div><strong className="text-[#1B2620]">{isKn ? 'ಅಂದಾಜು ಹೂಡಿಕೆ:' : 'Approx Investment:'}</strong> {activeVideo.approxInvestmentLakhs}</div>
+                <div><strong className="text-[#1B2620]">{isKn ? 'ಅಂದಾಜು ಮಾಸಿಕ ವೆಚ್ಚ:' : 'Approx Monthly Ops:'}</strong> {activeVideo.approxOperatingCostMonthly}</div>
               </div>
 
               <div className="rounded-xl bg-[#FDF4E3] p-3 text-[11px] text-[#1B2620]">
-                <strong>Consent Record:</strong> {activeVideo.consentSummary}
+                <strong>{isKn ? 'ಒಪ್ಪಿಗೆ ದಾಖಲೆ:' : 'Consent Record:'}</strong> {activeVideo.consentSummary}
               </div>
             </div>
           </div>
@@ -427,14 +430,16 @@ export const VideosPage: React.FC = () => {
           >
             <div className="flex items-center justify-between">
               <h2 className="font-display text-2xl font-semibold text-[#14452F]">
-                Submit Field Survey / Story
+                {isKn ? 'ಕ್ಷೇತ್ರ ಸಮೀಕ್ಷೆ / ಅನುಭವ ಸಲ್ಲಿಸಿ' : 'Submit Field Survey / Story'}
               </h2>
-              <button type="button" onClick={() => setSubmitOpen(false)} className="p-1 text-[#56655D]">
+              <button type="button" onClick={() => setSubmitOpen(false)} className="p-1 text-[#56655D] cursor-pointer">
                 <X className="h-5 w-5" />
               </button>
             </div>
             <p className="text-xs text-[#56655D]">
-              All submissions enter a <strong>Pending Approval</strong> queue in the Admin Portal before public display.
+              {isKn
+                ? 'ಎಲ್ಲಾ ಸಲ್ಲಿಕೆಗಳು ಸಾರ್ವಜನಿಕ ಪ್ರದರ್ಶನಕ್ಕೂ ಮುನ್ನ ಆಡಳಿತ ಪೋರ್ಟಲ್‌ನ ಅನುಮೋದನೆ ಸರತಿಗೆ ಹೋಗುತ್ತವೆ.'
+                : 'All submissions enter a Pending Approval queue in the Admin Portal before public display.'}
             </p>
             <div className="grid gap-3 text-xs">
               <label className="space-y-1">

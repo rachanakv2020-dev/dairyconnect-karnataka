@@ -1,5 +1,5 @@
 import React from 'react';
-import { AppProvider, useApp } from './context/AppContext';
+import { AppProvider, useApp } from '../src/context/AppContext';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { SearchModal } from './components/SearchModal';
@@ -14,7 +14,7 @@ import { CalculatorPage } from './pages/CalculatorPage';
 import { SchemesPage } from './pages/SchemesPage';
 import { VideosPage } from './pages/VideosPage';
 import { CommunityPage } from './pages/CommunityPage';
-import { AdminPage } from './pages/AdminPage';
+import { LoginPage } from '../src/pages/LoginPage';
 
 const AppContent: React.FC = () => {
   const { page } = useApp();
@@ -41,8 +41,8 @@ const AppContent: React.FC = () => {
         return <VideosPage />;
       case 'community':
         return <CommunityPage />;
-      case 'admin':
-        return <AdminPage />;
+      case 'login':
+        return <LoginPage variant="user-only" />;
       default:
         return <HomePage />;
     }

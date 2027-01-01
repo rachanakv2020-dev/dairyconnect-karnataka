@@ -9,16 +9,16 @@ import {
   ShieldCheck,
   X,
 } from 'lucide-react';
-import { useApp } from '../context/AppContext';
-import { BreedOrigin, BreedPurpose, CowBreed } from '../types/dairy';
-import { BREED_KN } from '../data/kannadaData';
+import { useApp } from '../../src/context/AppContext';
+import { BreedOrigin, BreedPurpose, CowBreed } from '../../src/types/dairy';
+import { BREED_KN } from '../../src/data/kannadaData';
 import {
   tr,
   trHeat,
   trOrigin,
   trPurpose,
   trSuitability,
-} from '../data/translations';
+} from '../../src/data/translations';
 
 export const BreedsPage: React.FC = () => {
   const { breeds, language } = useApp();

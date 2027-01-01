@@ -1,9 +1,9 @@
 import React, { useMemo } from 'react';
 import { ArrowRight, Calculator, CheckCircle2, Compass, Sparkles, X } from 'lucide-react';
-import { useApp } from '../context/AppContext';
-import { KARNATAKA_DISTRICTS } from '../data/seedData';
-import { DISTRICT_INFO_KN } from '../data/kannadaData';
-import { trDistrict, trZone } from '../data/translations';
+import { useApp } from '../../src/context/AppContext';
+import { KARNATAKA_DISTRICTS } from '../../src/data/seedData';
+import { DISTRICT_INFO_KN } from '../../src/data/kannadaData';
+import { trDistrict, trZone } from '../../src/data/translations';
 
 export const FarmPlannerModal: React.FC = () => {
   const {

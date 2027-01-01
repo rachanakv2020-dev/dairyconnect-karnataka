@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import {
   AuditLogEntry,
+  AuthSession,
   CommunityQuestion,
   CowBreed,
   FarmerSurveyVideo,
@@ -80,6 +81,11 @@ interface AppContextValue {
   setAdminRole: (r: UserRole) => void;
   lowBandwidth: boolean;
   setLowBandwidth: (v: boolean) => void;
+
+  // Prototype client-side auth session (replace with real JWT/API auth in production)
+  authSession: AuthSession | null;
+  login: (session: AuthSession) => void;
+  logout: () => void;
 }
 
 const AppContext = createContext<AppContextValue | undefined>(undefined);
@@ -177,14 +183,41 @@ function migrateQuestions(stored: CommunityQuestion[]): CommunityQuestion[] {
   }));
 }
 
+const VALID_PAGES: PageId[] = [
+  'home',
+  'guide',
+  'breeds',
+  'feed',
+  'health',
+  'shed',
+  'calculator',
+  'schemes',
+  'videos',
+  'community',
+  'login',
+  'admin',
+];
+
+function getInitialPage(): PageId {
+  if (typeof window === 'undefined') return 'home';
+  const param = new URLSearchParams(window.location.search).get('page') as PageId | null;
+  if (param && VALID_PAGES.includes(param)) return param;
+  return 'home';
+}
+
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [page, setPageState] = useState<PageId>('home');
+  const [page, setPageState] = useState<PageId>(getInitialPage);
   const [language, setLanguage] = useState<Language>(() => loadLS('dc_lang', 'en'));
   const [selectedDistrict, setSelectedDistrictState] = useState<string>(() => loadLS('dc_district', 'Mandya'));
   const [searchOpen, setSearchOpen] = useState(false);
   const [plannerOpen, setPlannerOpen] = useState(false);
   const [lowBandwidth, setLowBandwidth] = useState<boolean>(() => loadLS('dc_low_bw', false));
-  const [adminRole, setAdminRole] = useState<UserRole>('Super Admin');
+  const [authSession, setAuthSession] = useState<AuthSession | null>(() => loadLS('dc_auth_session', null));
+  const [adminRole, setAdminRole] = useState<UserRole>(() => {
+    const sess = loadLS<AuthSession | null>('dc_auth_session', null);
+    if (sess && sess.role !== 'Farmer') return sess.role;
+    return 'Super Admin';
+  });
   const [shedPresetHerd, setShedPresetHerd] = useState<number>(6);
   const [calcPresetHerd, setCalcPresetHerd] = useState<number>(4);
   const [shedTransfer, setShedTransfer] = useState<PlannerTransferPayload | null>(null);
@@ -228,9 +261,53 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     saveLS('dc_seed_version', SEED_VERSION);
   }, []);
 
+  // Real-time cross-tab synchronization between User frontend (/) and Admin frontend (/admin.html)
+  useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (!e.newValue) return;
+      try {
+        const parsed = JSON.parse(e.newValue);
+        switch (e.key) {
+          case 'dc_breeds':
+            setBreeds(migrateBreeds(parsed));
+            break;
+          case 'dc_schemes':
+            setSchemes(migrateSchemes(parsed));
+            break;
+          case 'dc_videos':
+            setVideos(migrateVideos(parsed));
+            break;
+          case 'dc_questions':
+            setQuestions(migrateQuestions(parsed));
+            break;
+          case 'dc_audit_logs':
+            setAuditLogs(parsed);
+            break;
+          case 'dc_lang':
+            setLanguage(parsed);
+            break;
+          case 'dc_auth_session':
+            setAuthSession(parsed);
+            break;
+          case 'dc_guide_progress':
+            setGuideProgress(parsed);
+            break;
+          case 'dc_district':
+            setSelectedDistrictState(parsed);
+            break;
+        }
+      } catch {
+        // Ignore malformed storage events
+      }
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, []);
+
   useEffect(() => { saveLS('dc_lang', language); document.documentElement.lang = language; }, [language]);
   useEffect(() => { saveLS('dc_district', selectedDistrict); }, [selectedDistrict]);
   useEffect(() => { saveLS('dc_low_bw', lowBandwidth); }, [lowBandwidth]);
+  useEffect(() => { saveLS('dc_auth_session', authSession); }, [authSession]);
   useEffect(() => { saveLS('dc_farm_plan', farmPlan); }, [farmPlan]);
   useEffect(() => { saveLS('dc_guide_progress', guideProgress); }, [guideProgress]);
   useEffect(() => { saveLS('dc_breeds', breeds); }, [breeds]);
@@ -283,6 +360,55 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     });
     setPage('calculator');
     setPlannerOpen(false);
+  };
+
+  const login = (session: AuthSession) => {
+    setAuthSession(session);
+    saveLS('dc_auth_session', session);
+    if (session.role !== 'Farmer') {
+      setAdminRole(session.role);
+    }
+    const now = new Date();
+    const ts = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+    if (session.role !== 'Farmer') {
+      setAuditLogs((prev) => [
+        {
+          id: `log-${Date.now()}`,
+          timestamp: ts,
+          actor: session.name,
+          role: session.role as UserRole,
+          action: 'SIGN_IN',
+          target: 'Admin Portal',
+          details: `Prototype session started for ${session.email}.`,
+        },
+        ...prev.slice(0, 49),
+      ]);
+    }
+  };
+
+  const logout = () => {
+    const prev = authSession;
+    setAuthSession(null);
+    saveLS('dc_auth_session', null);
+    if (prev && prev.role !== 'Farmer') {
+      const now = new Date();
+      const ts = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      setAuditLogs((logs) => [
+        {
+          id: `log-${Date.now()}`,
+          timestamp: ts,
+          actor: prev.name,
+          role: prev.role as UserRole,
+          action: 'SIGN_OUT',
+          target: 'Admin Portal',
+          details: `Signed out from prototype session (${prev.email}).`,
+        },
+        ...logs.slice(0, 49),
+      ]);
+    }
+    if (page === 'admin') {
+      setPage('login');
+    }
   };
 
   const setPage = (p: PageId) => {
@@ -439,6 +565,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setAdminRole,
         lowBandwidth,
         setLowBandwidth,
+        authSession,
+        login,
+        logout,
       }}
     >
       {children}

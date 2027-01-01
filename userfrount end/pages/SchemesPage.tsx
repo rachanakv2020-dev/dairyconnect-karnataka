@@ -8,15 +8,15 @@ import {
   Search,
   ShieldCheck,
 } from 'lucide-react';
-import { useApp } from '../context/AppContext';
-import { SchemeLevel, SchemeStatus, SchemeType } from '../types/dairy';
-import { SCHEME_KN } from '../data/kannadaData';
+import { useApp } from '../../src/context/AppContext';
+import { SchemeLevel, SchemeStatus, SchemeType } from '../../src/types/dairy';
+import { SCHEME_KN } from '../../src/data/kannadaData';
 import {
   tr,
   trSchemeLevel,
   trSchemeStatus,
   trSchemeType,
-} from '../data/translations';
+} from '../../src/data/translations';
 
 export const SchemesPage: React.FC = () => {
   const { schemes, language } = useApp();

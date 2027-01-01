@@ -1,9 +1,9 @@
 import React from 'react';
 import { ExternalLink, Globe, Milk, ShieldCheck } from 'lucide-react';
-import { useApp } from '../context/AppContext';
-import { OFFICIAL_REFERENCES } from '../data/seedData';
-import { OFFICIAL_REF_KN, tr } from '../data/translations';
-import { PageId } from '../types/dairy';
+import { useApp } from '../../src/context/AppContext';
+import { OFFICIAL_REFERENCES } from '../../src/data/seedData';
+import { OFFICIAL_REF_KN, tr } from '../../src/data/translations';
+import { PageId } from '../../src/types/dairy';
 
 export const Footer: React.FC = () => {
   const { setPage, language, toggleLanguage } = useApp();
@@ -49,12 +49,20 @@ export const Footer: React.FC = () => {
                 {language === 'en' ? 'ಕನ್ನಡದಲ್ಲಿ ನೋಡಿ' : 'View in English'}
               </button>
               <button
-                onClick={() => setPage('admin')}
+                onClick={() => setPage('login')}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#2E7D4F] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#14452F] cursor-pointer"
+              >
+                {tr(language, 'navLogin')}
+              </button>
+              <a
+                href="/admin%20frount%20end/index.html"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-lg border border-[#D99B26]/50 px-3 py-1.5 text-xs font-semibold text-[#FDF4E3] hover:bg-[#14452F] cursor-pointer"
               >
                 <ShieldCheck className="h-3.5 w-3.5 text-[#D99B26]" />
-                {tr(language, 'navAdmin')}
-              </button>
+                {tr(language, 'navAdmin')} ↗
+              </a>
             </div>
           </div>
 

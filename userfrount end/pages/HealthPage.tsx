@@ -9,7 +9,7 @@ import {
   Syringe,
   ThermometerSun,
 } from 'lucide-react';
-import { useApp } from '../context/AppContext';
+import { useApp } from '../../src/context/AppContext';
 
 export const HealthPage: React.FC = () => {
   const { language } = useApp();

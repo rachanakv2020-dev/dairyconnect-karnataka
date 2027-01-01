@@ -12,10 +12,10 @@ import {
   RotateCcw,
   SearchCheck,
 } from 'lucide-react';
-import { useApp } from '../context/AppContext';
-import { BEGINNER_GUIDE_STEPS } from '../data/seedData';
-import { GUIDE_STEP_KN } from '../data/kannadaData';
-import { tr } from '../data/translations';
+import { useApp } from '../../src/context/AppContext';
+import { BEGINNER_GUIDE_STEPS } from '../../src/data/seedData';
+import { GUIDE_STEP_KN } from '../../src/data/kannadaData';
+import { tr } from '../../src/data/translations';
 
 const iconMap: Record<string, React.ReactNode> = {
   BookOpen: <BookOpen className="h-5 w-5" />,

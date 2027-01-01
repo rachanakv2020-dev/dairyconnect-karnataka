@@ -2,6 +2,8 @@ import React, { useState, useRef, useEffect } from 'react';
 import {
   ChevronDown,
   Globe,
+  LogIn,
+  LogOut,
   MapPin,
   Menu,
   Search,
@@ -10,10 +12,10 @@ import {
   X,
   Milk,
 } from 'lucide-react';
-import { useApp } from '../context/AppContext';
-import { tr, trDistrict } from '../data/translations';
-import { KARNATAKA_DISTRICTS } from '../data/seedData';
-import { PageId } from '../types/dairy';
+import { useApp } from '../../src/context/AppContext';
+import { tr, trDistrict } from '../../src/data/translations';
+import { KARNATAKA_DISTRICTS } from '../../src/data/seedData';
+import { PageId } from '../../src/types/dairy';
 
 export const Navbar: React.FC = () => {
   const {
@@ -25,7 +27,15 @@ export const Navbar: React.FC = () => {
     setSelectedDistrict,
     setSearchOpen,
     setPlannerOpen,
+    authSession,
+    logout,
   } = useApp();
+
+  const openAdmin = () => {
+    window.open('/admin%20frount%20end/index.html', '_blank', 'noopener,noreferrer');
+    setMobileOpen(false);
+    setMoreOpen(false);
+  };
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
@@ -136,11 +146,18 @@ export const Navbar: React.FC = () => {
                 ))}
                 <div className="my-1.5 border-t border-[#E2DDD0]" />
                 <button
-                  onClick={() => navigate('admin')}
+                  onClick={openAdmin}
                   className="flex w-full items-center gap-2 rounded-xl px-3.5 py-2 text-left text-xs font-semibold text-[#56655D] hover:bg-[#FDF4E3] hover:text-[#14452F] cursor-pointer"
                 >
                   <ShieldCheck className="h-4 w-4 text-[#B87E14]" />
                   {tr(language, 'navAdmin')}
+                </button>
+                <button
+                  onClick={() => (authSession ? (logout(), setMoreOpen(false)) : navigate('login'))}
+                  className="flex w-full items-center gap-2 rounded-xl px-3.5 py-2 text-left text-xs font-semibold text-[#56655D] hover:bg-[#E9F2EC] hover:text-[#14452F] cursor-pointer"
+                >
+                  {authSession ? <LogOut className="h-4 w-4 text-[#B43C2F]" /> : <LogIn className="h-4 w-4 text-[#2E7D4F]" />}
+                  {authSession ? tr(language, 'navSignOut') : tr(language, 'navLogin')}
                 </button>
               </div>
             )}
@@ -182,6 +199,18 @@ export const Navbar: React.FC = () => {
           >
             <Globe className="h-3.5 w-3.5 text-[#2E7D4F]" />
             <span>{tr(language, 'languageToggle')}</span>
+          </button>
+
+          <button
+            onClick={() => navigate('login')}
+            className={`hidden md:flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold cursor-pointer ${
+              page === 'login'
+                ? 'border-[#14452F] bg-[#14452F] text-white'
+                : 'border-[#E2DDD0] bg-white text-[#14452F] hover:border-[#2E7D4F]'
+            }`}
+          >
+            <LogIn className="h-3.5 w-3.5 text-[#2E7D4F]" />
+            <span>{authSession ? authSession.name.split(' ')[0] : tr(language, 'navLogin')}</span>
           </button>
 
           <button
@@ -251,11 +280,18 @@ export const Navbar: React.FC = () => {
               {tr(language, 'plannerBtn')}
             </button>
             <button
-              onClick={() => navigate('admin')}
-              className="flex items-center justify-center gap-1.5 rounded-xl border border-[#E2DDD0] px-4 py-2.5 text-sm font-medium text-[#14452F]"
+              onClick={openAdmin}
+              className="flex items-center justify-center gap-1.5 rounded-xl border border-[#E2DDD0] px-3 py-2.5 text-sm font-medium text-[#14452F]"
             >
               <ShieldCheck className="h-4 w-4 text-[#B87E14]" />
               {tr(language, 'navAdmin')}
+            </button>
+            <button
+              onClick={() => navigate('login')}
+              className="flex items-center justify-center gap-1.5 rounded-xl border border-[#E2DDD0] px-3 py-2.5 text-sm font-medium text-[#14452F]"
+            >
+              <LogIn className="h-4 w-4 text-[#2E7D4F]" />
+              {tr(language, 'navLogin')}
             </button>
           </div>
         </div>

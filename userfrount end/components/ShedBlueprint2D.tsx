@@ -1,5 +1,5 @@
 import React from 'react';
-import { useApp } from '../context/AppContext';
+import { useApp } from '../../src/context/AppContext';
 
 interface ShedBlueprint2DProps {
   herdSize: number;

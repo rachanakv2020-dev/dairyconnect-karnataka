@@ -11,7 +11,15 @@ export type PageId =
   | 'schemes'
   | 'videos'
   | 'community'
+  | 'login'
   | 'admin';
+
+export interface AuthSession {
+  email: string;
+  name: string;
+  role: UserRole | 'Farmer';
+  signedInAt: string;
+}
 
 export type UserRole =
   | 'Super Admin'

@@ -6,6 +6,7 @@ import {
   ExternalLink,
   Landmark,
   Lock,
+  LogOut,
   MessageSquareWarning,
   Pencil,
   Plus,
@@ -15,7 +16,7 @@ import {
   Video,
   XCircle,
 } from 'lucide-react';
-import { useApp } from '../context/AppContext';
+import { useApp } from '../../src/context/AppContext';
 import {
   BreedOrigin,
   BreedPurpose,
@@ -23,7 +24,7 @@ import {
   SchemeStatus,
   SchemeType,
   UserRole,
-} from '../types/dairy';
+} from '../../src/types/dairy';
 import {
   tr,
   trApproval,
@@ -35,7 +36,7 @@ import {
   trSchemeStatus,
   trSchemeType,
   trVideoCat,
-} from '../data/translations';
+} from '../../src/data/translations';
 
 const ROLES: UserRole[] = [
   'Super Admin',
@@ -50,6 +51,8 @@ type AdminTab = 'overview' | 'videos' | 'breeds' | 'schemes' | 'moderation' | 'a
 export const AdminPage: React.FC = () => {
   const {
     language,
+    authSession,
+    logout,
     adminRole,
     setAdminRole,
     breeds,
@@ -104,6 +107,34 @@ export const AdminPage: React.FC = () => {
   const notify = (msg?: string) => {
     setFeedback(msg ?? tr(language, 'adminSavedFeedback'));
   };
+
+  const isKn = language === 'kn';
+  if (!authSession || authSession.role === 'Farmer') {
+    return (
+      <div className="mx-auto max-w-2xl px-4 py-16 sm:px-6">
+        <div className="card-surface rounded-3xl p-8 text-center space-y-5">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FDF4E3] text-[#B87E14]">
+            <Lock className="h-7 w-7" />
+          </div>
+          <h1 className="font-display text-3xl font-semibold text-[#14452F]">
+            {isKn ? 'ಆಡಳಿತ ಪೋರ್ಟಲ್‌ಗೆ ಲಾಗಿನ್ ಅಗತ್ಯವಿದೆ' : 'Admin Sign-In Required'}
+          </h1>
+          <p className="text-sm leading-relaxed text-[#56655D]">
+            {isKn
+              ? 'ವೀಡಿಯೊ ಅನುಮೋದನೆ, ತಳಿ/ಯೋಜನೆ ಸಂಪಾದನೆ ಮತ್ತು ಸಮುದಾಯ ನಿಯಂತ್ರಣ ಪ್ರವೇಶಿಸಲು ದಯವಿಟ್ಟು ಆಡಳಿತ ಖಾತೆಯಿಂದ ಲಾಗಿನ್ ಆಗಿ.'
+              : 'Please sign in with an Admin account to access the CMS approval queue, breed & scheme editors, moderation panel, and audit log.'}
+          </p>
+          <button
+            onClick={() => setPage('login')}
+            className="inline-flex items-center gap-2 rounded-xl bg-[#14452F] px-6 py-3 text-sm font-semibold text-white hover:bg-[#0D2F20] cursor-pointer"
+          >
+            <ShieldCheck className="h-4 w-4 text-[#D99B26]" />
+            {isKn ? 'ಲಾಗಿನ್ ಪುಟಕ್ಕೆ ಹೋಗಿ' : 'Go to Login Page'}
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   const handleAddBreed = (e: React.FormEvent) => {
     e.preventDefault();
@@ -215,6 +246,17 @@ export const AdminPage: React.FC = () => {
               : roleCanEditCatalog
                 ? tr(language, 'adminCatalogPermissionsNote')
                 : tr(language, 'adminReadOnlyNote')}
+          </div>
+          <div className="flex items-center justify-between gap-2 border-t border-white/15 pt-2 text-[11px]">
+            <span className="truncate text-[#E9F2EC]" title={authSession.email}>
+              {authSession.name}
+            </span>
+            <button
+              onClick={logout}
+              className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-white/25 px-2.5 py-1 text-[10px] font-semibold text-white hover:bg-white/10 cursor-pointer"
+            >
+              <LogOut className="h-3 w-3" /> {tr(language, 'navSignOut')}
+            </button>
           </div>
         </div>
       </div>
@@ -377,24 +419,30 @@ export const AdminPage: React.FC = () => {
               </div>
               <p className="text-xs text-[#56655D]">{tr(language, 'adminLiveSyncBody')}</p>
               <div className="flex flex-wrap gap-2">
-                <button
-                  onClick={() => setPage('breeds')}
-                  className="rounded-lg border border-[#14452F] px-3 py-1.5 text-xs font-semibold text-[#14452F] cursor-pointer"
+                <a
+                  href="/userfrount%20end/index.html?page=breeds"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-lg border border-[#14452F] px-3 py-1.5 text-xs font-semibold text-[#14452F] hover:bg-[#E9F2EC] cursor-pointer"
                 >
                   {tr(language, 'adminViewPublicBreeds')}
-                </button>
-                <button
-                  onClick={() => setPage('schemes')}
-                  className="rounded-lg border border-[#14452F] px-3 py-1.5 text-xs font-semibold text-[#14452F] cursor-pointer"
+                </a>
+                <a
+                  href="/userfrount%20end/index.html?page=schemes"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-lg border border-[#14452F] px-3 py-1.5 text-xs font-semibold text-[#14452F] hover:bg-[#E9F2EC] cursor-pointer"
                 >
                   {tr(language, 'adminViewPublicSchemes')}
-                </button>
-                <button
-                  onClick={() => setPage('videos')}
-                  className="rounded-lg border border-[#14452F] px-3 py-1.5 text-xs font-semibold text-[#14452F] cursor-pointer"
+                </a>
+                <a
+                  href="/userfrount%20end/index.html?page=videos"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-lg border border-[#14452F] px-3 py-1.5 text-xs font-semibold text-[#14452F] hover:bg-[#E9F2EC] cursor-pointer"
                 >
                   {tr(language, 'adminViewPublicVideos')}
-                </button>
+                </a>
               </div>
             </div>
           </div>

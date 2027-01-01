@@ -1,10 +1,10 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, BookOpen, Building2, FileText, MessageSquare, Search, Video, X } from 'lucide-react';
-import { useApp } from '../context/AppContext';
-import { BEGINNER_GUIDE_STEPS, SHED_COMPONENTS } from '../data/seedData';
-import { BREED_KN } from '../data/kannadaData';
-import { tr, trDistrict, trOrigin, trPurpose, trSchemeLevel, trSchemeStatus, trSchemeType, trVideoCat } from '../data/translations';
-import { PageId } from '../types/dairy';
+import { useApp } from '../../src/context/AppContext';
+import { BEGINNER_GUIDE_STEPS, SHED_COMPONENTS } from '../../src/data/seedData';
+import { BREED_KN } from '../../src/data/kannadaData';
+import { tr, trDistrict, trOrigin, trPurpose, trSchemeLevel, trSchemeStatus, trSchemeType, trVideoCat } from '../../src/data/translations';
+import { PageId } from '../../src/types/dairy';
 
 interface SearchResult {
   id: string;

@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:user": "vite --open '/userfrount%20end/index.html'",
+    "dev:admin": "vite --open '/admin%20frount%20end/index.html'",
     "build": "tsc -b && vite build",
     "preview": "vite preview"
   },
