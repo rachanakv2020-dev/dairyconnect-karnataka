@@ -1,12 +1,12 @@
 import React from 'react';
-import { ExternalLink, Globe, Milk, ShieldCheck } from 'lucide-react';
+import { ExternalLink, Globe } from 'lucide-react';
 import { useApp } from '../../src/context/AppContext';
 import { OFFICIAL_REFERENCES } from '../../src/data/seedData';
 import { OFFICIAL_REF_KN, tr } from '../../src/data/translations';
 import { PageId } from '../../src/types/dairy';
 
 export const Footer: React.FC = () => {
-  const { setPage, language, toggleLanguage } = useApp();
+  const { setPage, language, toggleLanguage, authSession, logout } = useApp();
 
   const quickLinks: { id: PageId; label: string }[] = [
     { id: 'guide', label: tr(language, 'navGuide') },
@@ -27,9 +27,11 @@ export const Footer: React.FC = () => {
           {/* Brand */}
           <div className="md:col-span-4 space-y-4">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#D99B26] text-[#0D2F20]">
-                <Milk className="h-5 w-5" />
-              </div>
+              <img
+                src="/images/hasumitra-logo-dark.jpg"
+                alt="HasuMitra logo"
+                className="h-14 w-14 shrink-0 rounded-2xl border border-[#1d5d40] bg-[#062919] object-cover shadow-md"
+              />
               <div>
                 <div className="font-display text-xl font-semibold text-white">
                   {tr(language, 'brand')} {tr(language, 'brandSub')}
@@ -49,20 +51,11 @@ export const Footer: React.FC = () => {
                 {language === 'en' ? 'ಕನ್ನಡದಲ್ಲಿ ನೋಡಿ' : 'View in English'}
               </button>
               <button
-                onClick={() => setPage('login')}
+                onClick={() => (authSession ? logout() : setPage('login'))}
                 className="inline-flex items-center gap-1.5 rounded-lg border border-[#2E7D4F] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#14452F] cursor-pointer"
               >
-                {tr(language, 'navLogin')}
+                {authSession ? tr(language, 'navSignOut') : tr(language, 'navLogin')}
               </button>
-              <a
-                href="/admin%20frount%20end/index.html"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#D99B26]/50 px-3 py-1.5 text-xs font-semibold text-[#FDF4E3] hover:bg-[#14452F] cursor-pointer"
-              >
-                <ShieldCheck className="h-3.5 w-3.5 text-[#D99B26]" />
-                {tr(language, 'navAdmin')} ↗
-              </a>
             </div>
           </div>
 

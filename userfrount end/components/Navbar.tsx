@@ -7,10 +7,8 @@ import {
   MapPin,
   Menu,
   Search,
-  ShieldCheck,
   Sparkles,
   X,
-  Milk,
 } from 'lucide-react';
 import { useApp } from '../../src/context/AppContext';
 import { tr, trDistrict } from '../../src/data/translations';
@@ -30,12 +28,6 @@ export const Navbar: React.FC = () => {
     authSession,
     logout,
   } = useApp();
-
-  const openAdmin = () => {
-    window.open('/admin%20frount%20end/index.html', '_blank', 'noopener,noreferrer');
-    setMobileOpen(false);
-    setMoreOpen(false);
-  };
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
@@ -82,11 +74,13 @@ export const Navbar: React.FC = () => {
         <button
           onClick={() => navigate('home')}
           className="flex items-center gap-2.5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#14452F] rounded-lg"
-          aria-label="DairyConnect Karnataka home"
+          aria-label="HasuMitra home"
         >
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#14452F] text-[#FDF4E3] shadow-sm">
-            <Milk className="h-5 w-5" />
-          </div>
+          <img
+            src="/images/hasumitra-logo-light.jpg"
+            alt="HasuMitra logo"
+            className="h-11 w-11 shrink-0 rounded-xl border border-[#E2DDD0] bg-white object-cover shadow-xs"
+          />
           <div className="leading-tight">
             <div className="font-display text-lg font-semibold tracking-tight text-[#14452F]">
               {tr(language, 'brand')}
@@ -145,13 +139,6 @@ export const Navbar: React.FC = () => {
                   </button>
                 ))}
                 <div className="my-1.5 border-t border-[#E2DDD0]" />
-                <button
-                  onClick={openAdmin}
-                  className="flex w-full items-center gap-2 rounded-xl px-3.5 py-2 text-left text-xs font-semibold text-[#56655D] hover:bg-[#FDF4E3] hover:text-[#14452F] cursor-pointer"
-                >
-                  <ShieldCheck className="h-4 w-4 text-[#B87E14]" />
-                  {tr(language, 'navAdmin')}
-                </button>
                 <button
                   onClick={() => (authSession ? (logout(), setMoreOpen(false)) : navigate('login'))}
                   className="flex w-full items-center gap-2 rounded-xl px-3.5 py-2 text-left text-xs font-semibold text-[#56655D] hover:bg-[#E9F2EC] hover:text-[#14452F] cursor-pointer"
@@ -280,18 +267,11 @@ export const Navbar: React.FC = () => {
               {tr(language, 'plannerBtn')}
             </button>
             <button
-              onClick={openAdmin}
+              onClick={() => (authSession ? (logout(), setMobileOpen(false)) : navigate('login'))}
               className="flex items-center justify-center gap-1.5 rounded-xl border border-[#E2DDD0] px-3 py-2.5 text-sm font-medium text-[#14452F]"
             >
-              <ShieldCheck className="h-4 w-4 text-[#B87E14]" />
-              {tr(language, 'navAdmin')}
-            </button>
-            <button
-              onClick={() => navigate('login')}
-              className="flex items-center justify-center gap-1.5 rounded-xl border border-[#E2DDD0] px-3 py-2.5 text-sm font-medium text-[#14452F]"
-            >
-              <LogIn className="h-4 w-4 text-[#2E7D4F]" />
-              {tr(language, 'navLogin')}
+              {authSession ? <LogOut className="h-4 w-4 text-[#B43C2F]" /> : <LogIn className="h-4 w-4 text-[#2E7D4F]" />}
+              {authSession ? tr(language, 'navSignOut') : tr(language, 'navLogin')}
             </button>
           </div>
         </div>

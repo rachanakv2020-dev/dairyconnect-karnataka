@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #155b35;
+  --color-forest-dark: #0f4427;
+  --color-fresh: #68a832;
+  --color-cream: #fff8e8;
+  --color-cream-soft: #fffcf4;
+  --color-gold: #f2c45b;
+  --color-gold-dark: #d9a83c;
+  --color-ink: #26332a;
+  --color-muted: #5c6b60;
+  --color-line: #e7e0cf;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Kannada", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+}
+
+.hm-card {
+  background-color: #ffffff;
+  border: 1px solid #e7e0cf;
+  border-radius: 1rem;
+  box-shadow: 0 2px 10px -4px rgba(21, 91, 53, 0.08);
+}
+
+.hm-input {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid #ddd4be;
+  background-color: #fffcf4;
+  padding: 0.55rem 0.85rem;
+  font-size: 0.875rem;
+  color: #26332a;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.hm-input:focus {
+  outline: none;
+  border-color: #155b35;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(21, 91, 53, 0.12);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f5eedc;
+}
+::-webkit-scrollbar-thumb {
+  background: #c5cfb9;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #68a832;
+}

@@ -163,11 +163,11 @@ export const HealthPage: React.FC = () => {
         <div>
           {isKn ? (
             <>
-              <strong className="text-[#B43C2F]">ಪ್ರಮುಖ ಪಶುವೈದ್ಯಕೀಯ ಸೂಚನೆ:</strong> ಡೈರಿಕನೆಕ್ಟ್ ಕರ್ನಾಟಕದ ಎಲ್ಲಾ ಆರೋಗ್ಯ ಮಾಹಿತಿಯು ಕೇವಲ <strong>ಶೈಕ್ಷಣಿಕ ಜಾಗೃತಿಗಾಗಿ</strong> ಮಾತ್ರ. ಇದು ನೋಂದಾಯಿತ ಪಶುವೈದ್ಯರ ತಪಾಸಣೆ, ಔಷಧಿ ಚೀಟಿ, ಲಸಿಕೆ ಅಥವಾ ತುರ್ತು ಚಿಕಿತ್ಸೆಗೆ <strong>ಪರ್ಯಾಯವಲ್ಲ</strong>.
+              <strong className="text-[#B43C2F]">ಪ್ರಮುಖ ಪಶುವೈದ್ಯಕೀಯ ಸೂಚನೆ:</strong> ಹಸುಮಿತ್ರದ ಎಲ್ಲಾ ಆರೋಗ್ಯ ಮಾಹಿತಿಯು ಕೇವಲ <strong>ಶೈಕ್ಷಣಿಕ ಜಾಗೃತಿಗಾಗಿ</strong> ಮಾತ್ರ. ಇದು ನೋಂದಾಯಿತ ಪಶುವೈದ್ಯರ ತಪಾಸಣೆ, ಔಷಧಿ ಚೀಟಿ, ಲಸಿಕೆ ಅಥವಾ ತುರ್ತು ಚಿಕಿತ್ಸೆಗೆ <strong>ಪರ್ಯಾಯವಲ್ಲ</strong>.
             </>
           ) : (
             <>
-              <strong className="text-[#B43C2F]">Important Veterinary Disclaimer:</strong> All healthcare content on DairyConnect Karnataka is strictly <strong>educational awareness</strong>. It does <strong>not</strong> replace clinical diagnosis, prescriptions, vaccination administration, or emergency care from a qualified registered veterinarian.
+              <strong className="text-[#B43C2F]">Important Veterinary Disclaimer:</strong> All healthcare content on HasuMitra is strictly <strong>educational awareness</strong>. It does <strong>not</strong> replace clinical diagnosis, prescriptions, vaccination administration, or emergency care from a qualified registered veterinarian.
             </>
           )}
         </div>

@@ -14,9 +14,9 @@ type Dict = Record<string, string>;
 
 export const translations: Record<Language, Dict> = {
   en: {
-    brand: 'DairyConnect',
+    brand: 'HasuMitra',
     brandSub: 'Karnataka',
-    tagline: 'Complete Dairy Farming Knowledge & Management Platform',
+    tagline: 'Your trusted dairy farming companion.',
     navHome: 'Home',
     navGuide: 'Beginner Guide',
     navBreeds: 'Breeds',
@@ -103,11 +103,11 @@ export const translations: Record<Language, Dict> = {
     footerModulesHeading: 'Platform Modules',
     footerEmpowerText:
       'Empowering first-time and small dairy farmers across Karnataka with clear learning guides, interactive 3D shed planning, honest financial tools, and verified official links.',
-    footerCopyright: '© 2026 DairyConnect Karnataka • Agricultural Education & Planning Platform',
+    footerCopyright: '© 2026 HasuMitra • Agricultural Education & Planning Platform',
     footerPrototypeNote: 'Bilingual EN / ಕನ್ನಡ • Local Prototype Store Connected to Admin CMS',
     disclaimerPrefix: 'Educational Platform Notice:',
     disclaimerGeneral:
-      'DairyConnect Karnataka provides educational planning tools and indicative ranges. Always verify scheme eligibility on official portals and consult a qualified veterinarian or agricultural engineer before making major farm investments or treatment decisions.',
+      'HasuMitra provides educational planning tools and indicative ranges. Always verify scheme eligibility on official portals and consult a qualified veterinarian or agricultural engineer before making major farm investments or treatment decisions.',
     officialSources: 'Official Reference Websites',
     languageToggle: 'ಕನ್ನಡ',
     printReport: 'Print / Save PDF',
@@ -206,7 +206,7 @@ export const translations: Record<Language, Dict> = {
     cumPosTitle: '36-Month Cumulative Position (Excluding Loan Interest/EMI)',
 
     // Admin Portal
-    adminBadge: 'DairyConnect Admin CMS (Live Prototype)',
+    adminBadge: 'HasuMitra Admin CMS (Live Prototype)',
     adminTitle: 'Content Management & Approval Portal',
     adminSubtitle:
       'Edits made here update the public site immediately through the shared client-side store. In production, this portal must be protected behind server-side authentication, JWT sessions, and PostgreSQL RBAC.',
@@ -289,9 +289,9 @@ export const translations: Record<Language, Dict> = {
     adminReadOnlyNote: 'Read-only preview for this role',
   },
   kn: {
-    brand: 'ಡೈರಿಕನೆಕ್ಟ್',
+    brand: 'ಹಸುಮಿತ್ರ',
     brandSub: 'ಕರ್ನಾಟಕ',
-    tagline: 'ಸಂಪೂರ್ಣ ಹೈನುಗಾರಿಕೆ ಜ್ಞಾನ ಮತ್ತು ನಿರ್ವಹಣಾ ವೇದಿಕೆ',
+    tagline: 'ನಿಮ್ಮ ವಿಶ್ವಾಸಾರ್ಹ ಹೈನುಗಾರಿಕೆ ಸಂಗಾತಿ.',
     navHome: 'ಮುಖಪುಟ',
     navGuide: 'ಆರಂಭಿಕ ಮಾರ್ಗದರ್ಶಿ',
     navBreeds: 'ತಳಿಗಳು',
@@ -378,11 +378,11 @@ export const translations: Record<Language, Dict> = {
     footerModulesHeading: 'ವೇದಿಕೆಯ ವಿಭಾಗಗಳು',
     footerEmpowerText:
       'ಕರ್ನಾಟಕದ ಹೊಸ ಮತ್ತು ಸಣ್ಣ ಹೈನು ರೈತರಿಗೆ ಸ್ಪಷ್ಟ ಮಾರ್ಗದರ್ಶನ, 3D ಕೊಟ್ಟಿಗೆ ವಿನ್ಯಾಸ, ಪ್ರಾಮಾಣಿಕ ಆರ್ಥಿಕ ಸಾಧನಗಳು ಮತ್ತು ಅಧಿಕೃತ ಸರ್ಕಾರಿ ಲಿಂಕ್‌ಗಳನ್ನು ಒದಗಿಸುವ ವೇದಿಕೆ.',
-    footerCopyright: '© 2026 ಡೈರಿಕನೆಕ್ಟ್ ಕರ್ನಾಟಕ • ಕೃಷಿ ಶಿಕ್ಷಣ ಮತ್ತು ಯೋಜನಾ ವೇದಿಕೆ',
+    footerCopyright: '© 2026 ಹಸುಮಿತ್ರ • ಕೃಷಿ ಶಿಕ್ಷಣ ಮತ್ತು ಯೋಜನಾ ವೇದಿಕೆ',
     footerPrototypeNote: 'ದ್ವಿಭಾಷಾ ಇಂಗ್ಲಿಷ್ / ಕನ್ನಡ • ಆಡಳಿತ CMS ಜೊತೆ ಸಂಪರ್ಕಿತ ಮಾದರಿ ಸಂಗ್ರಹ',
     disclaimerPrefix: 'ಶೈಕ್ಷಣಿಕ ಸೂಚನೆ:',
     disclaimerGeneral:
-      'ಡೈರಿಕನೆಕ್ಟ್ ಕರ್ನಾಟಕ ಶೈಕ್ಷಣಿಕ ಯೋಜನಾ ಸಾಧನಗಳನ್ನು ಮತ್ತು ಅಂದಾಜು ಮಾಹಿತಿಯನ್ನು ನೀಡುತ್ತದೆ. ಯೋಜನೆಯ ಅರ್ಹತೆಯನ್ನು ಅಧಿಕೃತ ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ಪರಿಶೀಲಿಸಿ ಹಾಗೂ ಚಿಕಿತ್ಸೆ/ನಿರ್ಮಾಣಕ್ಕೆ ಮುನ್ನ ಪಶುವೈದ್ಯರು ಅಥವಾ ತಜ್ಞರ ಸಲಹೆ ಪಡೆಯಿರಿ.',
+      'ಹಸುಮಿತ್ರ ಶೈಕ್ಷಣಿಕ ಯೋಜನಾ ಸಾಧನಗಳನ್ನು ಮತ್ತು ಅಂದಾಜು ಮಾಹಿತಿಯನ್ನು ನೀಡುತ್ತದೆ. ಯೋಜನೆಯ ಅರ್ಹತೆಯನ್ನು ಅಧಿಕೃತ ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ಪರಿಶೀಲಿಸಿ ಹಾಗೂ ಚಿಕಿತ್ಸೆ/ನಿರ್ಮಾಣಕ್ಕೆ ಮುನ್ನ ಪಶುವೈದ್ಯರು ಅಥವಾ ತಜ್ಞರ ಸಲಹೆ ಪಡೆಯಿರಿ.',
     officialSources: 'ಅಧಿಕೃತ ಉಲ್ಲೇಖ ವೆಬ್‌ಸೈಟ್‌ಗಳು',
     languageToggle: 'English',
     printReport: 'ಮುದ್ರಣ / PDF ಉಳಿಸಿ',
@@ -481,7 +481,7 @@ export const translations: Record<Language, Dict> = {
     cumPosTitle: '36-ತಿಂಗಳ ಸಂಚಿತ ಸ್ಥಿತಿ (ಸಾಲದ ಬಡ್ಡಿ/EMI ಹೊರತುಪಡಿಸಿ)',
 
     // Admin Portal
-    adminBadge: 'ಡೈರಿಕನೆಕ್ಟ್ ಆಡಳಿತ CMS (ಲೈವ್ ಪ್ರೊಟೊಟೈಪ್)',
+    adminBadge: 'ಹಸುಮಿತ್ರ ಆಡಳಿತ CMS (ಲೈವ್ ಪ್ರೊಟೊಟೈಪ್)',
     adminTitle: 'ವಿಷಯ ನಿರ್ವಹಣೆ ಮತ್ತು ಅನುಮೋದನೆ ಪೋರ್ಟಲ್',
     adminSubtitle:
       'ಇಲ್ಲಿ ಮಾಡುವ ಬದಲಾವಣೆಗಳು ತಕ್ಷಣವೇ ಸಾರ್ವಜನಿಕ ಪುಟಗಳಲ್ಲಿ ಕಾಣಿಸಿಕೊಳ್ಳುತ್ತವೆ. ನೈಜ ಉತ್ಪಾದನೆಯಲ್ಲಿ ಸರ್ವರ್-ಸೈಡ್ ದೃಢೀಕರಣ, JWT ಸೆಷನ್ ಮತ್ತು PostgreSQL RBAC ಕಡ್ಡಾಯವಾಗಿರಬೇಕು.',
@@ -649,20 +649,37 @@ const ZONE_KN: Record<string, string> = {
 export const trZone = (lang: Language, v: string) => (lang === 'kn' ? ZONE_KN[v] ?? v : v);
 
 const DISTRICT_KN: Record<string, string> = {
+  Bagalkot: 'ಬಾಗಲಕೋಟೆ',
+  Ballari: 'ಬಳ್ಳಾರಿ',
+  Belagavi: 'ಬೆಳಗಾವಿ',
+  'Bengaluru Rural': 'ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ',
+  'Bengaluru Urban': 'ಬೆಂಗಳೂರು ನಗರ',
+  Bidar: 'ಬೀದರ್',
+  Chamarajanagar: 'ಚಾಮರಾಜನಗರ',
+  Chikkaballapur: 'ಚಿಕ್ಕಬಳ್ಳಾಪುರ',
+  Chikkamagaluru: 'ಚಿಕ್ಕಮಗಳೂರು',
+  Chitradurga: 'ಚಿತ್ರದುರ್ಗ',
+  'Dakshina Kannada': 'ದಕ್ಷಿಣ ಕನ್ನಡ',
+  Davanagere: 'ದಾವಣಗೆರೆ',
+  Dharwad: 'ಧಾರವಾಡ',
+  Gadag: 'ಗದಗ',
+  Hassan: 'ಹಾಸನ',
+  Haveri: 'ಹಾವೇರಿ',
+  Kalaburagi: 'ಕಲಬುರಗಿ',
+  Kodagu: 'ಕೊಡಗು',
+  Kolar: 'ಕೋಲಾರ',
+  Koppal: 'ಕೊಪ್ಪಳ',
   Mandya: 'ಮಂಡ್ಯ',
   Mysuru: 'ಮೈಸೂರು',
-  Hassan: 'ಹಾಸನ',
+  Raichur: 'ರಾಯಚೂರು',
+  Ramanagara: 'ರಾಮನಗರ',
   Shivamogga: 'ಶಿವಮೊಗ್ಗ',
-  'Dakshina Kannada': 'ದಕ್ಷಿಣ ಕನ್ನಡ',
-  Udupi: 'ಉಡುಪಿ',
-  Belagavi: 'ಬೆಳಗಾವಿ',
-  Dharwad: 'ಧಾರವಾಡ',
-  Kolar: 'ಕೋಲಾರ',
   Tumakuru: 'ತುಮಕೂರು',
-  'Bengaluru Rural': 'ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ',
-  Kalaburagi: 'ಕಲಬುರಗಿ',
-  Bidar: 'ಬೀದರ್',
-  Chikkamagaluru: 'ಚಿಕ್ಕಮಗಳೂರು',
+  Udupi: 'ಉಡುಪಿ',
+  'Uttara Kannada': 'ಉತ್ತರ ಕನ್ನಡ',
+  Vijayanagara: 'ವಿಜಯನಗರ',
+  Vijayapura: 'ವಿಜಯಪುರ',
+  Yadgir: 'ಯಾದಗಿರಿ',
 };
 export const trDistrict = (lang: Language, v: string) => (lang === 'kn' ? DISTRICT_KN[v] ?? v : v);
 

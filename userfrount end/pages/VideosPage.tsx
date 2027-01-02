@@ -86,7 +86,7 @@ export const VideosPage: React.FC = () => {
       approxInvestmentLakhs: 'Verify during editorial review',
       approxOperatingCostMonthly: 'Verify during editorial review',
       challenges: 'Entered during field submission review.',
-      story: story.trim() || 'Submitted via DairyConnect field survey form.',
+      story: story.trim() || 'Submitted via HasuMitra field survey form.',
       description: story.trim() || 'Farmer field experience awaiting Admin moderation.',
       thumbnail: '/images/farmer-story.jpg',
       category: videoCat,
@@ -164,7 +164,7 @@ export const VideosPage: React.FC = () => {
             <span>{submitNotice}</span>
           </div>
           <a
-            href="/admin%20frount%20end/index.html"
+            href="http://localhost:5174"
             target="_blank"
             rel="noopener noreferrer"
             className="rounded-lg bg-[#14452F] px-3 py-1 text-[11px] font-semibold text-white cursor-pointer"

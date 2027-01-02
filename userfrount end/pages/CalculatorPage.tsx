@@ -175,7 +175,7 @@ export const CalculatorPage: React.FC = () => {
 
   const handleExportCsv = () => {
     const rows = [
-      ['DairyConnect Karnataka — Indicative Farm Financial Report'],
+      ['HasuMitra — Indicative Farm Financial Report'],
       ['District Context', selectedDistrict],
       ['Note', 'All figures are editable estimates, NOT guaranteed earnings. Loan EMI/interest excluded.'],
       ['Cattle Type', inputs.cattleType],
@@ -202,7 +202,7 @@ export const CalculatorPage: React.FC = () => {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `dairyconnect-estimate-${inputs.herdSize}cows.csv`;
+    a.download = `hasumitra-estimate-${inputs.herdSize}cows.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };

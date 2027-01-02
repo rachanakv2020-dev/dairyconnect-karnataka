@@ -1,4 +1,4 @@
-# DairyConnect Karnataka
+# HasuMitra (ಹಸುಮಿತ್ರ)
 
 A complete, beginner-friendly dairy farming knowledge and management platform tailored for Karnataka, built with **React**, **Vite**, **TypeScript**, **Tailwind CSS**, **Three.js / React Three Fiber**, and **Recharts**.
 

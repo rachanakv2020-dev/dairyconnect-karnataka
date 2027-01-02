@@ -1,15 +1,15 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
+import { hasumitraUsersPlugin } from './shared/viteUsersPlugin.mjs';
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), hasumitraUsersPlugin()],
   build: {
     rollupOptions: {
       input: {
         redirect: 'index.html',
         user: 'userfrount end/index.html',
-        admin: 'admin frount end/index.html',
       },
     },
   },

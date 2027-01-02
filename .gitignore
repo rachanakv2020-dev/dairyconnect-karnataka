@@ -15,6 +15,9 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
+# Local shared dev user store (contains registered user details & hashes)
+shared/data/
+
 # Editor / OS
 .vscode/*
 !.vscode/extensions.json
